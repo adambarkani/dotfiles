@@ -3,15 +3,16 @@
 ---------------------
 
 -- Set programs that you use
-local terminal    = "kitty"
-local fileManager = "thunar"
-local menu        = "rofi -show run"
-local browser     = "brave"
-local code        = "code"
+local terminal        = "kitty"
+local fileManager     = "thunar"
+local menu            = "rofi -show run"
+local browser         = "brave"
+local code            = "code"
 -- Define clean execution strings with pkill pre-appended
-local nlight_d = "pkill hyprsunset; hyprsunset --temperature 2500"
-
-
+local nlight_d        = "pkill hyprsunset; hyprsunset --temperature 2500"
+local mainMod         = "SUPER" -- Sets "Windows" key as main modifier
+local closeWindowBind = hl.bind(mainMod .. " + SHIFT + Q", hl.dsp.window.close())
+-- closeWindowBind:set_enabled(false)
 -- Keybinds
 
 
@@ -20,12 +21,11 @@ local nlight_d = "pkill hyprsunset; hyprsunset --temperature 2500"
 ---- KEYBINDINGS ----
 ---------------------
 
-local mainMod     = "SUPER" -- Sets "Windows" key as main modifier
+
 
 -- Example binds, see https://wiki.hypr.land/Configuring/Basics/Binds/ for more
 hl.bind(mainMod .. " + RETURN", hl.dsp.exec_cmd(terminal))
-local closeWindowBind = hl.bind(mainMod .. " + SHIFT + Q", hl.dsp.window.close())
--- closeWindowBind:set_enabled(false)
+
 hl.bind(mainMod .. " + M",
     hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'"))
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
@@ -33,21 +33,27 @@ hl.bind(mainMod .. " + B", hl.dsp.exec_cmd(browser))
 hl.bind(mainMod .. " + F", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + D", hl.dsp.exec_cmd(menu))
 -- Night light keybinds (Using Super + U for ON, Super + I for OFF)
-hl.bind(mainMod .. " + U",       hl.dsp.exec_cmd(nlight_d))
+hl.bind(mainMod .. " + U", hl.dsp.exec_cmd(nlight_d))
 hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("hyprlock"))
-hl.bind(mainMod .. " + W", hl.dsp.exec_cmd("~/.config/hypr/scripts/wallpaper_picker.lua"))
+
+--didnt config it yet xddd
+
+hl.bind(mainMod .. " + W", hl.dsp.exec_cmd("~/.config/hypr/scripts/sync_wallpaper.lua"))
 --custom for hyprlock using the lid
 -- Lid close → lock
 hl.bind("switch:on:Lid Switch", hl.dsp.exec_cmd("hyprlock"), { locked = true })
 
 -- Lid open → re-enable internal display
-hl.bind("switch:off:Lid Switch", hl.dsp.exec_cmd("hyprctl keyword monitor \"eDP-1, preferred, auto, 1\""), { locked = true })   
+hl.bind("switch:off:Lid Switch", hl.dsp.exec_cmd("hyprctl keyword monitor \"eDP-1, preferred, auto, 1\""),
+    { locked = true })
 
 hl.bind(mainMod .. " + V", hl.dsp.exec_cmd(code))
-hl.bind(mainMod .. " + Print", hl.dsp.exec_cmd("/home/prutonium/.config/hypr/modules/screenshot.sh"))
+--Auto copies screenshot
+hl.bind(mainMod .. " + Print", hl.dsp.exec_cmd("~/.config/hypr/modules/screenshot.sh"))
 
 hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
 hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit")) -- dwindle only
+--reset waybar
 hl.bind(mainMod .. " + R", hl.dsp.exec_cmd("~/.config/waybar/scripts/launch.sh"))
 
 -- Move focus with mainMod + arrow keys
